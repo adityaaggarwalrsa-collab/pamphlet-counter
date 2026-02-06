@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pamphlet Counter</title>
+
+<style>
+body {
+  margin: 0;
+  background: #f5f9ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 16px;
+  margin-top: 14px;
+}
+
+#counter {
+  font-size: 48px;
+  font-weight: bold;
+  color: #0b5ed7;
+}
+
+p {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>We have pasted</h1>
+<div id="counter">0</div>
+<p>pamphlets till now</p>
+
+<script>
+const duration = 1200;
+
+fetch("https://api.countapi.xyz/get/pocketprints/pamphlets")
+  .then(res => res.json())
+  .then(data => {
+    let start = 0;
+    let end = data.value;
+    let startTime = null;
+
+    function animate(timestamp) {
+      if (!startTime) startTime = timestamp;
+      let progress = timestamp - startTime;
+      let current = Math.min(
+        Math.floor((progress / duration) * end),
+        end
+      );
+      document.getElementById("counter").innerText = current;
+      if (progress < duration) {
+        requestAnimationFrame(animate);
+      }
+    }
+    requestAnimationFrame(animate);
+  });
+</script>
+
+</body>
+</html>
